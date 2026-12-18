@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LGNFR · Livestock Genetics · December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,640&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #17324a;
+    --paper: #f7f4ec;
+    --card: #fffdf8;
+    --line: #e2d9c8;
+    --header: #16324a;
+    --dairy: #1f6b4a;
+    --dairy-soft: #e7f3ec;
+    --beef: #2c5f8a;
+    --beef-soft: #e7f0f8;
+    --sr: #8a5a32;
+    --sr-soft: #f8efe6;
+    --poultry: #6a3d78;
+    --poultry-soft: #f6eef8;
+    --platform: #d6e9a9;
+    --platform-ink: #17324a;
+    --platform-edge: #7d9b42;
+    --forage: #f3e6c8;
+    --forage-edge: #a67c42;
+    --delivery: #f4e7b0;
+    --muted: #5c6b78;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(900px 420px at 100% 0%, #e7f0c8 0%, transparent 50%),
+      var(--paper);
+    font-family: "Source Sans 3", "Segoe UI", sans-serif;
+    font-size: 21px;
+    line-height: 1.5;
+  }
+  .wrap { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
+  header {
+    background: var(--header);
+    color: #f7f4ec;
+    padding: 28px 0 36px;
+  }
+  .kicker {
+    margin: 0 0 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 16px;
+    font-weight: 700;
+    color: #e4d48a;
+  }
+  h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(44px, 6.2vw, 68px);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    margin: 0;
+  }
+  h1 em { font-style: italic; font-weight: 500; color: #f3e7b8; }
+  .mission {
+    max-width: 68ch;
+    margin: 16px 0 0;
+    color: #e6edf2;
+    font-size: 22px;
+  }
+  main { padding: 36px 0 64px; }
+  .eyebrow {
+    margin: 0 0 8px;
+    text-align: center;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 16px;
+    font-weight: 700;
+    color: #426477;
+  }
+  h2 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(34px, 4.6vw, 48px);
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+    line-height: 1.05;
+  }
+  .center { text-align: center; }
+  .intro { max-width: 70ch; margin: 0 auto 22px; color: var(--muted); text-align: center; }
+  .chains {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .chain {
+    background: var(--card);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .chain header {
+    padding: 16px 14px 14px;
+    color: white;
+    text-align: center;
+  }
+  .chain.dairy header { background: var(--dairy); }
+  .chain.beef header { background: var(--beef); }
+  .chain.sr header { background: var(--sr); }
+  .chain.poultry header { background: var(--poultry); }
+  .chain h3 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .chain .sub { margin: 2px 0 8px; font-size: 17px; opacity: 0.92; }
+  .chain .lead { margin: 0; font-weight: 700; font-size: 18px; }
+  .chain p.body {
+    margin: 0;
+    padding: 16px 16px 18px;
+    font-size: 19px;
+    line-height: 1.45;
+  }
+  .chain.dairy p.body { background: var(--dairy-soft); }
+  .chain.beef p.body { background: var(--beef-soft); }
+  .chain.sr p.body { background: var(--sr-soft); }
+  .chain.poultry p.body { background: var(--poultry-soft); }
+  .flow {
+    display: flex;
+    justify-content: space-around;
+    margin: 8px 6% 0;
+    color: var(--platform-edge);
+    font-size: 28px;
+    line-height: 1;
+  }
+  .platforms {
+    display: grid;
+    grid-template-columns: 1fr 148px 1fr;
+    gap: 12px;
+    margin-top: 4px;
+    align-items: stretch;
+  }
+  .talk {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+    color: #5c4530;
+  }
+  .talk .arrows {
+    font-size: 42px;
+    line-height: 1;
+    letter-spacing: -2px;
+    color: #8c4a32;
+  }
+  .talk p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .platform {
+    background: var(--platform);
+    border: 2px solid var(--platform-edge);
+    border-radius: 22px;
+    padding: 22px 20px 18px;
+    color: var(--platform-ink);
+    text-align: center;
+  }
+  .platform.forage {
+    background: var(--forage);
+    border-color: var(--forage-edge);
+  }
+  .platform .role {
+    margin: 0 0 2px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 15px;
+    font-weight: 700;
+    color: #5c6b3a;
+  }
+  .platform.forage .role { color: #7a5424; }
+  .platform.forage .chips span { border-color: #e0c48a; }
+  .platform h2 {
+    font-size: clamp(32px, 4vw, 44px);
+    margin-bottom: 4px;
+  }
+  .platform .who {
+    margin: 0 0 14px;
+    font-weight: 700;
+    font-size: 22px;
+  }
+  .platform .story {
+    margin: 0 auto 16px;
+    max-width: 78ch;
+    font-size: 21px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .chips span {
+    background: rgba(255, 253, 248, 0.72);
+    border: 1px solid #b7cf86;
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .arrow {
+    text-align: center;
+    color: #c4553a;
+    font-size: 36px;
+    line-height: 1;
+    margin: 8px 0 4px;
+  }
+  .delivery {
+    background: var(--delivery);
+    border-radius: 18px;
+    text-align: center;
+    padding: 18px 16px 16px;
+  }
+  .delivery h2 { font-size: clamp(30px, 3.6vw, 40px); color: #426477; }
+  .delivery p { margin: 4px 0 0; font-weight: 700; font-size: 24px; color: #426477; }
+  footer {
+    padding: 8px 0 28px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 17px;
+  }
+  .reports {
+    margin: 10px 0 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 20px;
+  }
+  @media (max-width: 900px) {
+    .chains { grid-template-columns: 1fr 1fr; }
+    .platforms { grid-template-columns: 1fr; }
+    .talk { flex-direction: row; padding: 4px 0; }
+    .talk .arrows { transform: rotate(90deg); }
+  }
+  @media (max-width: 620px) {
+    .chains, .platforms { grid-template-columns: 1fr; }
+    .platform { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kicker">LGNFR · Presentation · December 2026</p>
+    <h1>Livestock Genetics <em>in LGNFR</em></h1>
+    <p class="mission">With convening power, we translate proven technologies and innovations into applicable solutions within the livestock sector in low- and middle-income countries, to improve farmer productivity and profitability.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">Four livestock value chains</p>
+  <p class="intro">Each chain has its own genetics and genomics lead. The work is to develop, evaluate, and deploy genomic pipelines and genetic improvement, so farmers gain productivity and income.</p>
+
+  <div class="chains">
+    <article class="chain dairy">
+      <header>
+        <h3>Dairy</h3>
+        <p class="sub">Genetics &amp; genomics</p>
+        <p class="lead">Dr. Gebre Gebregziabher</p>
+      </header>
+      <p class="body">Develop, evaluate and deploy genomic pipelines and genetic improvement and reproductive technologies in dairy value chains that increase farmer productivity and profitability.</p>
+    </article>
+    <article class="chain beef">
+      <header>
+        <h3>Beef</h3>
+        <p class="sub">Genetics &amp; genomics</p>
+        <p class="lead">Dr. Chinyere Ekine-Dzivenu</p>
+      </header>
+      <p class="body">Develop, evaluate and deploy genomic pipelines and genetic improvement technologies in beef cattle chains that result in improved growth, carcass quality, feed efficiency and farmer income.</p>
+    </article>
+    <article class="chain sr">
+      <header>
+        <h3>Small ruminants</h3>
+        <p class="sub">Genetics &amp; genomics</p>
+        <p class="lead">Dr. Isidore Houaga</p>
+      </header>
+      <p class="body">Develop, evaluate and deploy genomic pipelines and genetic improvement technologies in sheep and goat value chains that result in improved meat yield, number born, growth rate, survival and farmer income.</p>
+    </article>
+    <article class="chain poultry">
+      <header>
+        <h3>Poultry</h3>
+        <p class="sub">Genetics &amp; genomics</p>
+        <p class="lead">Dr. Wondmeneh Esatu</p>
+      </header>
+      <p class="body">Develop, evaluate and deploy genomic pipelines and genetic improvement technologies in dual-purpose poultry value chains that result in improved number of eggs, survival, meat and farmer income.</p>
+    </article>
+  </div>
+
+  <div class="flow" aria-hidden="true"><span>↓</span><span>↓</span><span>↓</span><span>↓</span></div>
+
+  <div class="platforms">
+    <section class="platform">
+      <p class="role">Genetics platform</p>
+      <h2>Genomic evaluation, genetics innovation &amp; AI/ML</h2>
+      <p class="who">Dr. Setegn Worku Alemu</p>
+      <p class="story">A cross-cutting research platform for all four livestock value chains. It develops, standardizes, and scales genetic and genomic evaluation pipelines, quantitative genetics innovation, and AI and machine learning, so breeding values are accurate and reliable and mating decisions are driven by the data, including MateSel.</p>
+      <div class="chips">
+        <span>Genomic evaluation pipelines</span>
+        <span>Pedigree &amp; data QC</span>
+        <span>Multi-breed &amp; omics modeling</span>
+        <span>AI &amp; machine learning</span>
+        <span>Optimal contribution selection (MateSel)</span>
+        <span>Low-methane &amp; resilience analytics</span>
+      </div>
+    </section>
+    <div class="talk">
+      <span class="arrows" aria-hidden="true">↔</span>
+      <p>They talk to each other</p>
+    </div>
+    <section class="platform forage">
+      <p class="role">Forage team lead</p>
+      <h2>Feed, forage &amp; nutrition</h2>
+      <p class="story">The shared feed platform for the four value chains. It covers feed analysis, how diets are formulated, how forages are evaluated, and feed safety, with the economics and the data and modelling that sit behind those services.</p>
+      <div class="chips">
+        <span>Feed analysis</span>
+        <span>Diet formulation</span>
+        <span>Forage evaluation</span>
+        <span>Feed safety</span>
+        <span>Economics</span>
+        <span>Data and modelling</span>
+      </div>
+    </section>
+  </div>
+  <p class="reports">The two platforms exchange what each one measures. Feed analysis, diet formulation, forage evaluation and feed safety tell the genetics platform how animals are fed. Breeding values, including low-methane and resilience, tell the feed platform which animals and which diets to support. Both report to Dr. Fara Ratalata.</p>
+
+  <div class="arrow" aria-hidden="true">↓</div>
+
+  <section class="delivery">
+    <h2>Delivery through the private sector &amp; NARES</h2>
+    <p>Dr. Fara Ratalata</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">LGNFR genetics programme one-pager · December 2026</div>
+</footer>
+</body>
+</html>
