@@ -132,13 +132,35 @@
   .chain.beef p.body { background: var(--beef-soft); }
   .chain.sr p.body { background: var(--sr-soft); }
   .chain.poultry p.body { background: var(--poultry-soft); }
-  .flow {
-    display: flex;
-    justify-content: space-around;
-    margin: 8px 6% 0;
-    color: var(--platform-edge);
-    font-size: 28px;
-    line-height: 1;
+  .join {
+    margin: 10px 0 8px;
+    text-align: center;
+  }
+  .join-stems {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: 22px;
+  }
+  .join-stems span {
+    justify-self: center;
+    width: 3px;
+    height: 100%;
+    border-radius: 2px;
+    background: #6d8a45;
+  }
+  .join-stems span:nth-child(3),
+  .join-stems span:nth-child(4) { background: #a67c42; }
+  .join-bar {
+    height: 4px;
+    margin: 0 2px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #6d8a45 0%, #6d8a45 46%, #a67c42 54%, #a67c42 100%);
+  }
+  .join p {
+    margin: 12px 0 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #5c4530;
   }
   .platforms {
     display: grid;
@@ -251,6 +273,7 @@
     .platforms { grid-template-columns: 1fr; }
     .talk { flex-direction: row; padding: 4px 0; }
     .talk .arrows { transform: rotate(90deg); }
+    .join-stems { display: none; }
   }
   @media (max-width: 620px) {
     .chains, .platforms { grid-template-columns: 1fr; }
@@ -306,7 +329,11 @@
     </article>
   </div>
 
-  <div class="flow" aria-hidden="true"><span>↓</span><span>↓</span><span>↓</span><span>↓</span></div>
+  <div class="join">
+    <div class="join-stems" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="join-bar" aria-hidden="true"></div>
+    <p>Dairy, beef, small ruminants and poultry each link to genetics and feed together.</p>
+  </div>
 
   <div class="platforms">
     <section class="platform">
