@@ -146,18 +146,42 @@
     width: 3px;
     height: 100%;
     border-radius: 2px;
-    background: #6d8a45;
+    background: #5c4530;
   }
-  .join-stems span:nth-child(3),
-  .join-stems span:nth-child(4) { background: #a67c42; }
   .join-bar {
     height: 4px;
     margin: 0 2px;
     border-radius: 3px;
-    background: linear-gradient(90deg, #6d8a45 0%, #6d8a45 46%, #a67c42 54%, #a67c42 100%);
+    background: #5c4530;
+  }
+  .join-drops {
+    display: grid;
+    grid-template-columns: 1fr 148px 1fr;
+    gap: 12px;
+    height: 34px;
+    margin-top: 0;
+  }
+  .join-drops span:nth-child(1) { grid-column: 1; }
+  .join-drops span:nth-child(2) { grid-column: 3; }
+  .join-drops span {
+    justify-self: center;
+    width: 3px;
+    height: 22px;
+    background: #5c4530;
+    position: relative;
+  }
+  .join-drops span::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 22px;
+    transform: translateX(-50%);
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 11px solid #5c4530;
   }
   .join p {
-    margin: 12px 0 0;
+    margin: 10px 0 0;
     font-size: 20px;
     font-weight: 700;
     color: #5c4530;
@@ -273,7 +297,7 @@
     .platforms { grid-template-columns: 1fr; }
     .talk { flex-direction: row; padding: 4px 0; }
     .talk .arrows { transform: rotate(90deg); }
-    .join-stems { display: none; }
+    .join-stems, .join-drops { display: none; }
   }
   @media (max-width: 620px) {
     .chains, .platforms { grid-template-columns: 1fr; }
@@ -332,7 +356,8 @@
   <div class="join">
     <div class="join-stems" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <div class="join-bar" aria-hidden="true"></div>
-    <p>Dairy, beef, small ruminants and poultry each link to genetics and feed together.</p>
+    <div class="join-drops" aria-hidden="true"><span></span><span></span></div>
+    <p>Dairy, beef, small ruminants and poultry each link to the genetics platform and to feed and forage.</p>
   </div>
 
   <div class="platforms">
